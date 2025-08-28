@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ewah073sppth"]
+
+[ext_resource type="Texture2D" uid="uid://ymfa4wqeqaxi" path="res://icon.svg" id="1_i36af"]
+
+[node name="DJControllerVisual" type="PanelContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(128, 128)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("1_i36af")
+expand_mode = 1

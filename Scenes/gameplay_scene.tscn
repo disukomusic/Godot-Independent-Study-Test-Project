@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dfx0m4fd4242u"]
+
+[node name="GameplayScene" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.924785, 0, 0.380489, 0, 1, 0, -0.380489, 0, 0.924785, 0.990563, 0, 3.94385)
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -15.5
+offset_right = 72.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Show Results"

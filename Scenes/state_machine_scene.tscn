@@ -1,0 +1,222 @@
+[gd_scene load_steps=11 format=3 uid="uid://djugalfcmfsi8"]
+
+[ext_resource type="Script" path="res://Scripts/States/StateMachine.cs" id="1_fx7uo"]
+[ext_resource type="Script" path="res://Scripts/States/MenuState.cs" id="2_m8jtj"]
+[ext_resource type="Script" path="res://Scripts/States/UpgradeState.cs" id="3_net6v"]
+[ext_resource type="PackedScene" uid="uid://ewah073sppth" path="res://PackedScenes/dj_controller_visual.tscn" id="4_81fxq"]
+[ext_resource type="Texture2D" uid="uid://ymfa4wqeqaxi" path="res://icon.svg" id="4_gltio"]
+[ext_resource type="Script" path="res://Scripts/States/GameplayState.cs" id="6_vatjd"]
+[ext_resource type="PackedScene" uid="uid://dfx0m4fd4242u" path="res://Scenes/gameplay_scene.tscn" id="7_tf0v8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hv3mu"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b58hl"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rv5l3"]
+bg_color = Color(0, 0.628624, 0.984174, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.643553, 0.858371, 0.745605, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+shadow_size = 1
+shadow_offset = Vector2(0, 3.27)
+
+[node name="StateMachineScene" type="Node2D"]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("1_fx7uo")
+initialState = NodePath("MenuState")
+
+[node name="MenuState" type="Node" parent="FSM"]
+script = ExtResource("2_m8jtj")
+
+[node name="MenuWindow" type="Window" parent="FSM/MenuState"]
+title = "MainMenu"
+initial_position = 1
+size = Vector2i(675, 240)
+
+[node name="Container" type="VBoxContainer" parent="FSM/MenuState/MenuWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="StartButton" type="Button" parent="FSM/MenuState/MenuWindow/Container"]
+layout_mode = 2
+text = "Start Game (goto upgrade phase)"
+
+[node name="ExitButton" type="Button" parent="FSM/MenuState/MenuWindow/Container"]
+layout_mode = 2
+text = "Exit Game"
+
+[node name="UpgradeState" type="Node" parent="FSM" node_paths=PackedStringArray("Windows")]
+script = ExtResource("3_net6v")
+Windows = [NodePath("GearWindow"), NodePath("MusicWindow")]
+
+[node name="GearWindow" type="Window" parent="FSM/UpgradeState"]
+auto_translate_mode = 1
+title = "Upgrade"
+position = Vector2i(487, 136)
+size = Vector2i(405, 450)
+
+[node name="TabContainer" type="TabContainer" parent="FSM/UpgradeState/GearWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/side_margin = 0
+current_tab = 0
+
+[node name="DJControllers" type="Panel" parent="FSM/UpgradeState/GearWindow/TabContainer"]
+clip_contents = true
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer"]
+layout_mode = 2
+columns = 3
+
+[node name="DJControllerVisual" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual2" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual3" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual4" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual5" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual6" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual7" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual8" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="DJControllerVisual9" parent="FSM/UpgradeState/GearWindow/TabContainer/DJControllers/ScrollContainer/GridContainer" instance=ExtResource("4_81fxq")]
+layout_mode = 2
+
+[node name="Speakers" type="Panel" parent="FSM/UpgradeState/GearWindow/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Panel3" type="Panel" parent="FSM/UpgradeState/GearWindow/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="MusicWindow" type="Window" parent="FSM/UpgradeState"]
+auto_translate_mode = 1
+title = "Music Pool"
+position = Vector2i(1116, 36)
+size = Vector2i(405, 625)
+
+[node name="PanelContainer" type="PanelContainer" parent="FSM/UpgradeState/MusicWindow"]
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hv3mu")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="FSM/UpgradeState/MusicWindow/PanelContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b58hl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="SongContainer" type="PanelContainer" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rv5l3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer"]
+clip_contents = true
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer/HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("4_gltio")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="RichTextLabel" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "SONG TITLE"
+fit_content = true
+
+[node name="Artist" type="RichTextLabel" parent="FSM/UpgradeState/MusicWindow/PanelContainer/ScrollContainer/VBoxContainer/SongContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "SONG TITLE"
+fit_content = true
+
+[node name="Button" type="Button" parent="FSM/UpgradeState"]
+offset_left = 345.0
+offset_top = 719.0
+offset_right = 520.0
+offset_bottom = 750.0
+text = "Goto gameplay Scene"
+
+[node name="GameplayState" type="Node" parent="FSM"]
+script = ExtResource("6_vatjd")
+
+[node name="GameplayScene" parent="FSM/GameplayState" instance=ExtResource("7_tf0v8")]
+
+[node name="ResultsState" type="Node" parent="FSM"]
+
+[connection signal="pressed" from="FSM/MenuState/MenuWindow/Container/StartButton" to="FSM/MenuState" method="OnButtonClick"]
+[connection signal="pressed" from="FSM/MenuState/MenuWindow/Container/ExitButton" to="FSM/MenuState" method="OnButtonClick"]
+[connection signal="pressed" from="FSM/UpgradeState/Button" to="FSM/UpgradeState" method="OnButtonClick"]
